@@ -114,6 +114,11 @@ const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
           animation: fadeUp 0.6s ease 4s forwards;
         }
 
+        .tagline {
+          opacity: 0;
+          animation: fadeUp 0.6s ease 4.15s forwards;
+        }
+
         .progress-bar {
           animation: barGrow 4.5s linear forwards;
         }
@@ -147,9 +152,14 @@ const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
         </text>
       </svg>
 
-      <p className="subtitle text-sm tracking-[0.4em] text-black/60 uppercase">
-        Digital Solutions Architect
-      </p>
+      <div className="flex flex-col items-center gap-2 px-6 text-center">
+        <p className="subtitle text-sm tracking-[0.4em] text-black/60 uppercase">
+          Digital Solutions Architect
+        </p>
+        <p className="tagline text-xs sm:text-sm tracking-[0.12em] text-black/50 italic">
+          From APIs to events, fueled by passion and horsepower.
+        </p>
+      </div>
 
       {/* Tire + skid track */}
       <div className="relative h-[150px] w-full">

@@ -103,16 +103,16 @@ const Hero: React.FC = () => {
           <div className="flex flex-col xl:flex-row justify-between w-full h-full gap-8 xl:gap-0">
             <div className="w-full xl:w-auto z-20">
               
-              <div className="space-y-1 ">
+              <div className="space-y-1">
                 <h1 className="font-roboto text-5xl md:text-8xl font-bold text-white tracking-tighter leading-none">
                   PAMUDITHA
                 </h1>
-                <h1 className="font-roboto text-5xl md:text-8xl font-bold text-white/20 tracking-tighter leading-none ml-6 md:ml-16">
+                <h1 className="font-roboto text-5xl md:text-8xl font-bold text-white/20 tracking-tighter leading-none ml-6 md:ml-16 whitespace-nowrap">
                   SENANAYAKA
                 </h1>
               </div>
 
-              <div className="mt-12 space-y-6 border-l border-white/10 pl-8">
+              <div className="mt-8 space-y-6 border-l border-white/10 pl-8">
                 <div className="flex flex-col">
                   <span className="text-[10px] text-white/30 uppercase tracking-[0.4em] font-medium mb-1">
                     Engineering
