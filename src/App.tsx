@@ -8,10 +8,50 @@ import Contact from "./components/Coontact";
 import Footer from "./components/Footer";
 import CustomCursor from "./components/CustomCursor";
 import IntroLoader from "./components/IntroLoader";
+import DigitalCardPage from "./components/DigitalCardPage";
 // import ScrollProgressRail from "./components/ScrollProgressRail";
 
+function isCardRouteActive(): boolean {
+  if (typeof window === "undefined") return false;
+  const params = new URLSearchParams(window.location.search);
+  return params.get("card") === "1" || window.location.hash === "#card";
+}
+
 function App() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [showCard, setShowCard] = useState<boolean>(() => isCardRouteActive());
+  const [isLoading, setIsLoading] = useState<boolean>(() => !isCardRouteActive());
+
+  useEffect(() => {
+    const syncRoute = () => {
+      const active = isCardRouteActive();
+      setShowCard(active);
+      if (active) setIsLoading(false);
+    };
+    window.addEventListener("popstate", syncRoute);
+    window.addEventListener("hashchange", syncRoute);
+    return () => {
+      window.removeEventListener("popstate", syncRoute);
+      window.removeEventListener("hashchange", syncRoute);
+    };
+  }, []);
+
+  const openCard = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.set("card", "1");
+    window.history.pushState({}, "", url.toString());
+    setIsLoading(false);
+    setShowCard(true);
+    window.scrollTo(0, 0);
+  };
+
+  const closeCard = () => {
+    const url = new URL(window.location.href);
+    url.searchParams.delete("card");
+    if (url.hash === "#card") url.hash = "";
+    window.history.pushState({}, "", url.toString());
+    setShowCard(false);
+    window.scrollTo(0, 0);
+  };
 
   useEffect(() => {
     // Prevent browser restoring previous scroll position on reload
@@ -51,16 +91,18 @@ function App() {
   return (
     <>
       <CustomCursor />
-      
-      {isLoading && (
-        <IntroLoader onComplete={handleIntroComplete} />
-      )}
 
-      <div>
-        {/* <ScrollProgressRail /> */}
-        <section id="home" className="w-[98%] mx-auto ">
-          <Hero />
-        </section>
+      {showCard ? (
+        <DigitalCardPage onBack={closeCard} />
+      ) : (
+        <>
+          {isLoading && <IntroLoader onComplete={handleIntroComplete} />}
+
+          <div>
+            {/* <ScrollProgressRail /> */}
+            <section id="home" className="w-[98%] mx-auto ">
+              <Hero onOpenCard={openCard} />
+            </section>
 
         <section id="about" className="lg:w-[80%] w-[100%] mt-0 lg:h-[100dvh] mx-auto">
           <About />
@@ -78,10 +120,12 @@ function App() {
           <Contact />
         </section>
         
-        <section className="mt-10">
-          <Footer />
-        </section>
-      </div>
+            <section className="mt-10">
+              <Footer />
+            </section>
+          </div>
+        </>
+      )}
     </>
   );
 }

@@ -4,6 +4,7 @@ import Navbar from "./Navbar";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { QRCodeSVG } from "qrcode.react";
 import RobotCanvas from "./RobotCanvas";
+import { getCardShareUrl } from "../data/contactCard";
 
 const pseudoRandom = (seed: number) => {
   const x = Math.sin(seed++) * 10000;
@@ -74,8 +75,13 @@ const CloudWord = ({
   );
 };
 
-const Hero: React.FC = () => {
+interface HeroProps {
+  onOpenCard?: () => void;
+}
+
+const Hero: React.FC<HeroProps> = ({ onOpenCard }) => {
   const containerRef = useRef<HTMLDivElement>(null);
+  const cardUrl = getCardShareUrl();
   const { scrollYProgress } = useScroll({
     target: containerRef,
     offset: ["start start", "end start"],
@@ -299,25 +305,28 @@ const Hero: React.FC = () => {
               {/* Content Container */}
               <div className="z-10 w-full hidden lg:flex flex-col gap-10 items-start xl:items-center justify-center">
                 <div className="flex flex-col sm:flex-row gap-6 sm:gap-8 lg:ml-135 -mt-30">
-                  {/* QR code to social profiles */}
-                  <motion.div
+                  {/* QR code to Digital Business Card */}
+                  <motion.button
+                    type="button"
+                    onClick={onOpenCard}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
                     transition={{ delay: 1.5, type: "spring" }}
-                    className="p-4 border border-white/10 bg-black/40 backdrop-blur-md rounded-2xl flex flex-col items-center gap-3 relative group hover:border-indigo-500/30 transition-colors shadow-2xl"
+                    className="p-4 border border-white/10 bg-black/40 backdrop-blur-md rounded-2xl flex flex-col items-center gap-3 relative group hover:border-indigo-500/30 transition-colors shadow-2xl cursor-pointer"
+                    aria-label="Open Digital Business Card"
                   >
                     <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/10 to-purple-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-2xl pointer-events-none" />
                     <div className="bg-white p-2 rounded-xl shadow-inner">
                       <QRCodeSVG
-                        value="https://wa.me/94726442538"
+                        value={cardUrl}
                         size={70}
                         className="rounded-lg"
                       />
                     </div>
                     <span className="text-[10px] text-white/50 tracking-[0.2em] uppercase font-medium group-hover:text-white/80 transition-colors">
-                      Connect
+                      Digital Card
                     </span>
-                  </motion.div>
+                  </motion.button>
                 </div>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import Tire from "../assets/tire.png";
+// import Tire from "../assets/tire.png";
 
 interface IntroLoaderProps {
   onComplete?: () => void;
@@ -162,8 +162,7 @@ const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
       </div>
 
       {/* Tire + skid track */}
-      <div className="relative h-[150px] w-full">
-        {/* Skid track: tire eka yana gaman pahalin dashed line */}
+      {/* <div className="relative h-[150px] w-full">
         <div
           className="tire-track absolute left-0 h-0 border-b-[3px] border-dashed border-black/40"
           style={{ top: "calc(100% - 6px)" }}
@@ -175,7 +174,7 @@ const IntroLoader: React.FC<IntroLoaderProps> = ({ onComplete }) => {
           height={150}
           className="tire-roll absolute left-0 top-0"
         />
-      </div>
+      </div> */}
 
       {/* Progress bar + percentage */}
       <div className="absolute bottom-10 left-1/2 flex w-[260px] -translate-x-1/2 flex-col items-center gap-2">
