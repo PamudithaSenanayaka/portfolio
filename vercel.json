@@ -1,0 +1,7 @@
+{
+  "functions": {
+    "api/wallet/apple.mjs": {
+      "includeFiles": "public/**"
+    }
+  }
+}
